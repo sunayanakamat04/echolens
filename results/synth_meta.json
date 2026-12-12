@@ -1,0 +1,1927 @@
+{
+ "thresh": 0.5,
+ "steps": 30,
+ "model": "cvssp/audioldm-s-full-v2",
+ "clips": [
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 0,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 1,
+   "prob_target": 0.9999998807907104,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 2,
+   "prob_target": 2.1125284547451884e-05,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 3,
+   "prob_target": 0.9956971406936646,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 4,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 5,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 6,
+   "prob_target": 9.169185943846969e-08,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 7,
+   "prob_target": 0.9999994039535522,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 8,
+   "prob_target": 0.9999992847442627,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 9,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 10,
+   "prob_target": 0.9989922642707825,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 11,
+   "prob_target": 0.999452531337738,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 12,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 13,
+   "prob_target": 0.9869080781936646,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 14,
+   "prob_target": 0.9521666169166565,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 15,
+   "prob_target": 0.9999998807907104,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 16,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 17,
+   "prob_target": 0.9999986886978149,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 18,
+   "prob_target": 0.999972939491272,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 19,
+   "prob_target": 0.9999874830245972,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 20,
+   "prob_target": 0.9989625215530396,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 21,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 22,
+   "prob_target": 0.2833735942840576,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 23,
+   "prob_target": 0.999427318572998,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 24,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 25,
+   "prob_target": 0.9999998807907104,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 26,
+   "prob_target": 0.999614953994751,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 27,
+   "prob_target": 0.9995105266571045,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 28,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 29,
+   "prob_target": 0.9999978542327881,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 30,
+   "prob_target": 0.9988135099411011,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 31,
+   "prob_target": 0.9999392032623291,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 32,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 33,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 34,
+   "prob_target": 0.9980345368385315,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 35,
+   "prob_target": 0.9999990463256836,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 36,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 37,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 38,
+   "prob_target": 0.9994126558303833,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 39,
+   "prob_target": 0.9998748302459717,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 40,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 41,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 42,
+   "prob_target": 0.054913703352212906,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 43,
+   "prob_target": 0.9999639987945557,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter flying overhead, rotor blades chopping the air",
+   "seed": 44,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "helicopter rotor thumping close by, whop whop whop",
+   "seed": 45,
+   "prob_target": 1.0,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "helicopter",
+   "prompt": "the sound of a helicopter hovering",
+   "seed": 46,
+   "prob_target": 0.015249487943947315,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "helicopter",
+   "prompt": "a helicopter passing by and flying away",
+   "seed": 47,
+   "prob_target": 0.999749481678009,
+   "top1": "helicopter",
+   "keep": true
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1000,
+   "prob_target": 2.362051782256458e-05,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1001,
+   "prob_target": 4.439490788876732e-11,
+   "top1": "footsteps",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1002,
+   "prob_target": 2.7937818458667607e-07,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1003,
+   "prob_target": 2.1527378066821257e-06,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1004,
+   "prob_target": 3.131945777568035e-05,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1005,
+   "prob_target": 1.3884330485325336e-07,
+   "top1": "footsteps",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1006,
+   "prob_target": 0.0015675810864195228,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1007,
+   "prob_target": 0.0009784519206732512,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1008,
+   "prob_target": 0.0006373721407726407,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1009,
+   "prob_target": 3.3510919733581446e-11,
+   "top1": "fireworks",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1010,
+   "prob_target": 5.611179949482903e-05,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1011,
+   "prob_target": 2.9868757337681018e-05,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1012,
+   "prob_target": 6.909451258252375e-06,
+   "top1": "clapping",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1013,
+   "prob_target": 0.006897265091538429,
+   "top1": "fireworks",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1014,
+   "prob_target": 1.2945628213856253e-07,
+   "top1": "car_horn",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1015,
+   "prob_target": 2.0626498553610872e-06,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1016,
+   "prob_target": 5.850303205079399e-05,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1017,
+   "prob_target": 2.4955530534498394e-05,
+   "top1": "fireworks",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1018,
+   "prob_target": 6.516606004813852e-11,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1019,
+   "prob_target": 0.0002242766786366701,
+   "top1": "clapping",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1020,
+   "prob_target": 5.980052719678497e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1021,
+   "prob_target": 0.00010582881805021316,
+   "top1": "fireworks",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1022,
+   "prob_target": 4.120655816564067e-09,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1023,
+   "prob_target": 6.365639819705393e-06,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1024,
+   "prob_target": 0.0029658088460564613,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1025,
+   "prob_target": 8.41278691154912e-09,
+   "top1": "footsteps",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1026,
+   "prob_target": 8.438766485596716e-07,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1027,
+   "prob_target": 0.0024533350951969624,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1028,
+   "prob_target": 0.023150529712438583,
+   "top1": "crying_baby",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1029,
+   "prob_target": 0.011681625619530678,
+   "top1": "footsteps",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1030,
+   "prob_target": 3.91040714475821e-07,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1031,
+   "prob_target": 0.0011464483104646206,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1032,
+   "prob_target": 2.176125781261362e-05,
+   "top1": "clapping",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1033,
+   "prob_target": 4.517670237902394e-09,
+   "top1": "footsteps",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1034,
+   "prob_target": 1.7317355514023802e-06,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1035,
+   "prob_target": 3.359994661877863e-05,
+   "top1": "clapping",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1036,
+   "prob_target": 0.00019682382117025554,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1037,
+   "prob_target": 8.401274342872966e-09,
+   "top1": "footsteps",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1038,
+   "prob_target": 1.0304659348037148e-09,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1039,
+   "prob_target": 1.0306434887752403e-06,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1040,
+   "prob_target": 1.483468903273888e-08,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1041,
+   "prob_target": 1.1853763304259246e-08,
+   "top1": "clapping",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1042,
+   "prob_target": 5.644285039352326e-08,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1043,
+   "prob_target": 3.085241928602045e-08,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a washing machine running, drum spinning",
+   "seed": 1044,
+   "prob_target": 1.14600970846368e-05,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine washing clothes, water sloshing",
+   "seed": 1045,
+   "prob_target": 2.9869839636376128e-05,
+   "top1": "footsteps",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "washing machine spin cycle humming and vibrating",
+   "seed": 1046,
+   "prob_target": 6.518376267194981e-06,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "washing_machine",
+   "prompt": "a laundry machine rumbling steadily",
+   "seed": 1047,
+   "prob_target": 1.0029098120867275e-06,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2000,
+   "prob_target": 1.0115788427356165e-05,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2001,
+   "prob_target": 0.025445343926548958,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2002,
+   "prob_target": 0.8388533592224121,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2003,
+   "prob_target": 3.146456359348626e-11,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2004,
+   "prob_target": 0.99381422996521,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2005,
+   "prob_target": 0.0013336334377527237,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2006,
+   "prob_target": 0.10626482218503952,
+   "top1": "breathing",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2007,
+   "prob_target": 4.065673145370319e-11,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2008,
+   "prob_target": 7.035662565613165e-05,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2009,
+   "prob_target": 0.9999904632568359,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2010,
+   "prob_target": 0.010390691459178925,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2011,
+   "prob_target": 2.496487354619603e-07,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2012,
+   "prob_target": 0.0001895319001050666,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2013,
+   "prob_target": 0.00014648344949819148,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2014,
+   "prob_target": 0.028759747743606567,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2015,
+   "prob_target": 1.6152689852333424e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2016,
+   "prob_target": 7.727024058112875e-05,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2017,
+   "prob_target": 0.0001616064109839499,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2018,
+   "prob_target": 0.9709205627441406,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2019,
+   "prob_target": 7.242476757207683e-11,
+   "top1": "insects",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2020,
+   "prob_target": 4.459306168769217e-08,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2021,
+   "prob_target": 2.2084355677520762e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2022,
+   "prob_target": 9.073093679035082e-06,
+   "top1": "breathing",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2023,
+   "prob_target": 0.007613176479935646,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2024,
+   "prob_target": 7.166310388129205e-05,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2025,
+   "prob_target": 0.01124829426407814,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2026,
+   "prob_target": 0.2838285565376282,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2027,
+   "prob_target": 1.4285493898924528e-09,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2028,
+   "prob_target": 0.000200558002688922,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2029,
+   "prob_target": 7.133422968763625e-06,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2030,
+   "prob_target": 0.9927129149436951,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2031,
+   "prob_target": 3.3973881272686413e-06,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2032,
+   "prob_target": 0.9947170615196228,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2033,
+   "prob_target": 0.0005200507002882659,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2034,
+   "prob_target": 0.1493653506040573,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2035,
+   "prob_target": 2.2750303685370454e-07,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2036,
+   "prob_target": 0.0005240545724518597,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2037,
+   "prob_target": 2.3772042823111406e-07,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2038,
+   "prob_target": 0.9973189234733582,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2039,
+   "prob_target": 1.1254427945139867e-10,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2040,
+   "prob_target": 0.004023413173854351,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2041,
+   "prob_target": 0.0035127417650073767,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2042,
+   "prob_target": 0.9587440490722656,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2043,
+   "prob_target": 2.2039422731268132e-08,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "strong wind blowing",
+   "seed": 2044,
+   "prob_target": 6.154462880658684e-06,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "wind howling outdoors",
+   "seed": 2045,
+   "prob_target": 8.498290299030486e-06,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "wind",
+   "prompt": "gusts of wind blowing past a microphone",
+   "seed": 2046,
+   "prob_target": 0.9969191551208496,
+   "top1": "wind",
+   "keep": true
+  },
+  {
+   "class": "wind",
+   "prompt": "a steady breeze rustling",
+   "seed": 2047,
+   "prob_target": 3.1008482829781702e-15,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3000,
+   "prob_target": 1.3372479124029724e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3001,
+   "prob_target": 2.4711509965039125e-13,
+   "top1": "sea_waves",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3002,
+   "prob_target": 1.6191239410545677e-05,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3003,
+   "prob_target": 4.445190882051975e-09,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3004,
+   "prob_target": 1.3243629304326987e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3005,
+   "prob_target": 1.9477204571405338e-11,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3006,
+   "prob_target": 1.125957727055038e-08,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3007,
+   "prob_target": 9.64119166724231e-08,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3008,
+   "prob_target": 2.07686534636764e-09,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3009,
+   "prob_target": 2.719869942928474e-18,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3010,
+   "prob_target": 1.4251567108658492e-06,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3011,
+   "prob_target": 5.608150832614456e-09,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3012,
+   "prob_target": 1.9315426413868408e-07,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3013,
+   "prob_target": 1.7577671956869878e-11,
+   "top1": "sea_waves",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3014,
+   "prob_target": 1.5352137339164074e-08,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3015,
+   "prob_target": 8.61148582997906e-11,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3016,
+   "prob_target": 2.7978330763289705e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3017,
+   "prob_target": 1.338406653301344e-13,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3018,
+   "prob_target": 1.6739288355438475e-07,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3019,
+   "prob_target": 4.4880996141749563e-10,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3020,
+   "prob_target": 1.1528713400599244e-10,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3021,
+   "prob_target": 4.747995074362577e-13,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3022,
+   "prob_target": 8.636760640001739e-07,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3023,
+   "prob_target": 7.0752208536362104e-09,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3024,
+   "prob_target": 2.0319159688142463e-09,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3025,
+   "prob_target": 6.563535522377539e-13,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3026,
+   "prob_target": 2.810217480941901e-08,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3027,
+   "prob_target": 7.594364248575403e-09,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3028,
+   "prob_target": 1.5431595556947286e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3029,
+   "prob_target": 1.003177985126058e-09,
+   "top1": "sea_waves",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3030,
+   "prob_target": 5.536572871278622e-07,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3031,
+   "prob_target": 5.744086109538138e-11,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3032,
+   "prob_target": 1.1413018100037142e-11,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3033,
+   "prob_target": 8.243974947141908e-12,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3034,
+   "prob_target": 1.1390194032401268e-07,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3035,
+   "prob_target": 1.2921980326041638e-11,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3036,
+   "prob_target": 5.644616284800064e-12,
+   "top1": "sea_waves",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3037,
+   "prob_target": 1.9350044163550864e-14,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3038,
+   "prob_target": 1.39152490419292e-07,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3039,
+   "prob_target": 7.118575867659516e-11,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3040,
+   "prob_target": 3.4093474710061855e-09,
+   "top1": "sea_waves",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3041,
+   "prob_target": 9.673184128700107e-12,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3042,
+   "prob_target": 3.914777124691682e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3043,
+   "prob_target": 1.6928091957704727e-12,
+   "top1": "engine",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "an airplane flying overhead, jet engine roar",
+   "seed": 3044,
+   "prob_target": 5.651415446727981e-10,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a passenger jet passing by",
+   "seed": 3045,
+   "prob_target": 3.430565022593396e-13,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "a propeller airplane flying",
+   "seed": 3046,
+   "prob_target": 4.471784365023268e-08,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "airplane",
+   "prompt": "aircraft engine drone heard from inside the cabin",
+   "seed": 3047,
+   "prob_target": 6.057976342788152e-10,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4000,
+   "prob_target": 4.5376636990113184e-05,
+   "top1": "clapping",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4001,
+   "prob_target": 0.9990735054016113,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4002,
+   "prob_target": 0.0004314157704357058,
+   "top1": "chainsaw",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4003,
+   "prob_target": 0.0013500265777111053,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4004,
+   "prob_target": 0.9749302268028259,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4005,
+   "prob_target": 0.7744507193565369,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4006,
+   "prob_target": 0.9992546439170837,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4007,
+   "prob_target": 0.531793475151062,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4008,
+   "prob_target": 1.8813689166563563e-05,
+   "top1": "vacuum_cleaner",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4009,
+   "prob_target": 0.9998869895935059,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4010,
+   "prob_target": 0.0012002961011603475,
+   "top1": "siren",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4011,
+   "prob_target": 4.640131834321437e-08,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4012,
+   "prob_target": 0.23025715351104736,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4013,
+   "prob_target": 0.0006122358026914299,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4014,
+   "prob_target": 0.9649331569671631,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4015,
+   "prob_target": 0.9415665864944458,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4016,
+   "prob_target": 0.001979077234864235,
+   "top1": "vacuum_cleaner",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4017,
+   "prob_target": 0.74913489818573,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4018,
+   "prob_target": 0.912301242351532,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4019,
+   "prob_target": 1.8161553043682943e-06,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4020,
+   "prob_target": 0.2917328178882599,
+   "top1": "helicopter",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4021,
+   "prob_target": 3.8653932278975844e-05,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4022,
+   "prob_target": 0.9999487400054932,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4023,
+   "prob_target": 0.9997544884681702,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4024,
+   "prob_target": 0.8943456411361694,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4025,
+   "prob_target": 0.8026635646820068,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4026,
+   "prob_target": 0.33944040536880493,
+   "top1": "chainsaw",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4027,
+   "prob_target": 0.002579942112788558,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4028,
+   "prob_target": 0.9939253926277161,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4029,
+   "prob_target": 0.00014297277084551752,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4030,
+   "prob_target": 8.29603052920902e-08,
+   "top1": "cow",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4031,
+   "prob_target": 0.017125051468610764,
+   "top1": "crackling_fire",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4032,
+   "prob_target": 0.3343019187450409,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4033,
+   "prob_target": 0.05501096695661545,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4034,
+   "prob_target": 0.27175959944725037,
+   "top1": "chainsaw",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4035,
+   "prob_target": 1.137832668973715e-06,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4036,
+   "prob_target": 0.9972320199012756,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4037,
+   "prob_target": 0.9898666143417358,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4038,
+   "prob_target": 0.917280912399292,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4039,
+   "prob_target": 6.688961017020656e-12,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4040,
+   "prob_target": 0.24539513885974884,
+   "top1": "train",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4041,
+   "prob_target": 0.007285617291927338,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4042,
+   "prob_target": 0.989300012588501,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4043,
+   "prob_target": 0.0008699052268639207,
+   "top1": "thunderstorm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a car engine idling",
+   "seed": 4044,
+   "prob_target": 0.9725606441497803,
+   "top1": "engine",
+   "keep": true
+  },
+  {
+   "class": "engine",
+   "prompt": "an engine running steadily",
+   "seed": 4045,
+   "prob_target": 0.31002095341682434,
+   "top1": "clock_alarm",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a motor engine revving up",
+   "seed": 4046,
+   "prob_target": 3.421954986038145e-08,
+   "top1": "cow",
+   "keep": false
+  },
+  {
+   "class": "engine",
+   "prompt": "a diesel engine running",
+   "seed": 4047,
+   "prob_target": 0.06732684373855591,
+   "top1": "crackling_fire",
+   "keep": false
+  }
+ ]
+}
