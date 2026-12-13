@@ -83,3 +83,88 @@ Notes:
 | Confusion matrices (top 2) | `figures/cmp_cm_top2.png` |
 | Overall trade-off (radar) | `figures/cmp_radar.png` |
 | Synthetic-data ablation | 
+
+## Generative component
+
+Goal: help the weakest classes (helicopter, washing machine, airplane,
+engine, wind) with generated audio.
+
+1. **Own class-conditional VAE on log-mel spectrograms: failed.**
+   Tried at three beta values (0.25, 2, 8). The output was blurry vertical
+   stripes with no class dependence, unlike real clips. Documented as a
+   negative result (`src/gen/cvae.py`, `figures/gen_cvae_*.png`).
+2. **Pretrained AudioLDM (text-to-audio) + CLAP filter.** 48 clips were
+   generated per weak class and kept only if CLAP ranked the intended class
+   first with probability >= 0.5. Kept: helicopter 43/48, engine 20/48,
+   wind 9/48, washing machine 0/48, airplane 0/48.
+   Listening agreed with the filter on the rejected classes.
+3. **Downstream test (MobileNetV2, 3 seeds per setting): no clear effect.**
+   Helicopter recall was 64.2% (range 62.5 to 65.0) with real data only and
+   65.8% (range 60.0 to 70.0) with real + kept synthetic clips. Accuracy did
+   not change (92.1 to 92.3%). Seed-to-seed spread on helicopter is about 10
+   points, larger than any effect.
+
+The KPIs are met (or missed) by the classifier alone, not by the generator.
+FAD (Frechet Audio Distance) was not computed.
+
+## Limitations
+
+- Per-class recall is a noisy target: the worst of 50 classes with 40 clips
+  each, so one clip is 2.5 points.
+- Synthetic test: 3 seeds, one prompt set, 16 kHz generator output (real clips
+  contain content above 8 kHz, which a classifier could use as a shortcut),
+  and the CLAP filter may be partly circular if the generator's text encoder
+  is from the same family (not verified).
+- Pretraining overlap is not ruled out: PANNs was trained on AudioSet, and
+  CLAP's pretraining data has not yet been checked for ESC-50 overlap.
+- Latency uses random-initialised weights and the same 50 files cycled
+  (warm file cache). CNN14 and CLAP CPU runs use fewer timed repeats.
+- The first SmallCNN run gave 18.6% because of a bug (spectrogram features
+  in fp16 and a batch-dependent dB floor). Fixed in commit dbd6f6a,
+  corrected result 86.8%.
+
+## Setup (Windows, Python 3.12)
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+```
+
+Dataset: clone https://github.com/karolpiczak/ESC-50 into `data\ESC-50`.
+PANNs checkpoints (CNN14, MobileNetV2) go into `checkpoints\`.
+CLAP (`laion/clap-htsat-unfused`) and AudioLDM (`cvssp/audioldm-s-full-v2`)
+download automatically from Hugging Face.
+
+## Reproduce
+
+```
+python -m src.data.check_data
+python -m src.data.cache_audio
+python -m src.models.mfcc_svm
+python -m src.models.cnn_small
+python -m src.models.cnn_light
+python -m src.models.cnn14
+python -m src.models.mobilenetv2
+python -m src.models.clap_probe
+python -m src.benchmark_latency
+python -m src.ensemble
+python -m src.gen.make_synth
+python -m src.synth_ablation
+python -m src.compare_models
+```
+
+EDA notebook: `notebooks/01_eda.ipynb`.
+
+## Status
+
+- [x] Dataset check, EDA, shared evaluation code
+- [x] Baselines: MFCC + SVM, SmallCNN
+- [x] LightCNN, PANNs CNN14, PANNs MobileNetV2, CLAP (zero-shot and linear)
+- [x] Latency benchmark, ensembles, full comparison with figures
+- [x] Generative component: own VAE (failed), AudioLDM + CLAP filter, downstream ablation (no clear effect)
+- [ ] Final model trained on all 2000 clips for the demo
+- [ ] Gradio demo (Recognize and Generate tabs)
+- [ ] Technical report
+- [ ] Final attempt to fix per-class recall KPI (mixup, distillation)
