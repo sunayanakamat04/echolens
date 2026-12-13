@@ -276,6 +276,15 @@ def fig_recall_box(infos):
     save(fig, "cmp_recall_box.png")
 
 
+def label_offset(lab):
+    low = lab.lower()
+    if "clap + linear" in low:
+        return (-6, -14), "right"
+    if low.startswith("ens") and "clap" in low:
+        return (6, 8), "left"
+    return (5, 5), "left"
+
+
 def fig_acc_vs_latency(infos):
     fig, ax = plt.subplots(figsize=(10, 6))
     cols = colors(len(infos))
@@ -289,9 +298,10 @@ def fig_acc_vs_latency(infos):
             ax.scatter(d["cpu"], d["acc"], s=70, color=c,
                        edgecolor="k", label=lab)
             first_cpu = False
+            off, ha = label_offset(d["label"])
             ax.annotate(d["label"], (d["cpu"], d["acc"]),
-                        xytext=(5, 5), textcoords="offset points",
-                        fontsize=8)
+                        xytext=off, textcoords="offset points",
+                        fontsize=8, ha=ha)
         if d["gpu"] is not None:
             lab = "GPU (hollow)" if first_gpu else None
             ax.scatter(d["gpu"], d["acc"], s=70, facecolor="none",
@@ -423,9 +433,10 @@ def fig_radar(infos):
         ax.fill(closed, loop, color=cols[i], alpha=0.08)
     ax.set_xticks(angles)
     ax.set_xticklabels(axis_names)
+    ax.tick_params(axis="x", pad=16)
     ax.set_ylim(0, 1)
     ax.set_title("Overall trade-off (outer edge = better; "
-                 "speed and size are log-scaled)", pad=20)
+                 "speed and size are log-scaled)", pad=34)
     ax.legend(loc="upper right", bbox_to_anchor=(1.35, 1.1),
               fontsize=8)
     fig.tight_layout()
