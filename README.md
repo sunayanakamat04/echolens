@@ -107,6 +107,18 @@ engine, wind) with generated audio.
 The KPIs are met (or missed) by the classifier alone, not by the generator.
 FAD (Frechet Audio Distance) was not computed.
 
+## Demo
+
+```
+python -m src.train_final
+python -m src.demo_app
+```
+
+- **Recognize tab:** upload a WAV or MP3. MobileNetV2 (trained on all 2000 clips) shows the top 5 classes and the time taken.
+- **Generate tab:** type a sound description. AudioLDM makes 5 s of audio, then CLAP (zero-shot) and our MobileNetV2 each score it, side by side.
+- The demo model has no held-out test set. The honest estimate is the 5-fold CV result (92.0% accuracy, worst class 62.5%).
+- Microphone recording in the browser is untested. Record with another app and upload the file.
+
 ## Limitations
 
 - Per-class recall is a noisy target: the worst of 50 classes with 40 clips
@@ -115,6 +127,7 @@ FAD (Frechet Audio Distance) was not computed.
   contain content above 8 kHz, which a classifier could use as a shortcut),
   and the CLAP filter may be partly circular if the generator's text encoder
   is from the same family (not verified).
+- In one demo test, the prompt 'a washing machine running, drum spinning' gave a clip that sounded like knocking on a door. CLAP scored it as helicopter (99%) and our MobileNetV2 as door wood knock (34%). This is one clip and one seed. It suggests CLAP may accept any regular thumping as 'helicopter', so some of the 43 kept helicopter clips may not be real helicopters. This is untested.
 - Pretraining overlap is not ruled out: PANNs was trained on AudioSet, and
   CLAP's pretraining data has not yet been checked for ESC-50 overlap.
 - Latency uses random-initialised weights and the same 50 files cycled
@@ -164,7 +177,7 @@ EDA notebook: `notebooks/01_eda.ipynb`.
 - [x] LightCNN, PANNs CNN14, PANNs MobileNetV2, CLAP (zero-shot and linear)
 - [x] Latency benchmark, ensembles, full comparison with figures
 - [x] Generative component: own VAE (failed), AudioLDM + CLAP filter, downstream ablation (no clear effect)
-- [ ] Final model trained on all 2000 clips for the demo
-- [ ] Gradio demo (Recognize and Generate tabs)
+- [x] Final model (MobileNetV2) trained on all 2000 clips for the demo (weights stay local, not in git)
+- [x] Gradio demo (Recognize and Generate tabs)
 - [ ] Technical report
 - [ ] Final attempt to fix per-class recall KPI (mixup, distillation)
