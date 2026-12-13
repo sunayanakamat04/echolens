@@ -439,6 +439,8 @@ synthetic-data ablation needs `src.gen.make_synth` first. Use
 `--seed 1` and `--seed 2` for the extra seeds. Training time per
 fold on our GPU is about 245 s for MobileNetV2 and 577 s for
 CNN14. The `--quick` flag runs one fold for two epochs as a smoke
-test and saves nothing. Do not run `src.make_table`: it would
-overwrite the hand-written table in the README.
+test and saves nothing. `src.make_table` only writes
+results/results_table.md; it edits the README only if the README
+contains the RESULTS:START and RESULTS:END markers, which it does
+not.
 

@@ -179,5 +179,6 @@ EDA notebook: `notebooks/01_eda.ipynb`.
 - [x] Generative component: own VAE (failed), AudioLDM + CLAP filter, downstream ablation (no clear effect)
 - [x] Final model (MobileNetV2) trained on all 2000 clips for the demo (weights stay local, not in git)
 - [x] Gradio demo (Recognize and Generate tabs)
-- [ ] Technical report
-- [ ] Final attempt to fix per-class recall KPI (mixup, distillation)
+- [x] Technical report: [docs/report.md](docs/report.md) (draft, still needs a final read-through)
+- [x] Final attempt to fix per-class recall KPI: mixup 0.4 tried, no help (90.85% accuracy, worst class 67.5%). Distillation not tried. MobileNetV2 still fails the per-class KPI
+- [ ] Not done: augmentation-vs-none and frozen-vs-fine-tuned ablations, AST, FAD
