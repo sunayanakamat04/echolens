@@ -8,6 +8,8 @@ All results use the official 5-fold cross-validation. Folds are never re-split,
 and models are evaluated only after the last epoch. Metrics are computed on
 predictions pooled over all 5 folds (40 clips per class).
 
+Full technical report: [docs/report.md](docs/report.md)
+
 ## KPI targets
 
 - Macro-F1 >= 85%
