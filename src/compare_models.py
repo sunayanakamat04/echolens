@@ -279,9 +279,11 @@ def fig_recall_box(infos):
 def label_offset(lab):
     low = lab.lower()
     if "clap + linear" in low:
-        return (-6, -14), "right"
+        return (4, -22), "center"
     if low.startswith("ens") and "clap" in low:
         return (6, 8), "left"
+    if low.startswith("ens"):
+        return (0, -18), "center"
     return (5, 5), "left"
 
 
@@ -299,9 +301,13 @@ def fig_acc_vs_latency(infos):
                        edgecolor="k", label=lab)
             first_cpu = False
             off, ha = label_offset(d["label"])
+            arrow = None
+            if off[1] < -10:
+                arrow = dict(arrowstyle="-", lw=0.6,
+                             color="0.4")
             ax.annotate(d["label"], (d["cpu"], d["acc"]),
                         xytext=off, textcoords="offset points",
-                        fontsize=8, ha=ha)
+                        fontsize=8, ha=ha, arrowprops=arrow)
         if d["gpu"] is not None:
             lab = "GPU (hollow)" if first_gpu else None
             ax.scatter(d["gpu"], d["acc"], s=70, facecolor="none",
