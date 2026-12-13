@@ -363,3 +363,82 @@ difference as a shortcut. We did not compute FAD.
 - The CLAP + linear GPU median of 43.9 ms passes, but its p95 is
   about 55 ms.
 
+## 9. Conclusion
+
+**What works.** Fine-tuned pretrained audio networks are far
+better than models built from scratch on 2000 clips: MFCC + SVM
+reaches 56.4%, our from-scratch CNNs 85.8 to 86.8%, MobileNetV2
+92.0%, CNN14 95.4% and CLAP + linear probe 96.9% (5-fold cross-
+validation, official folds).
+
+**KPI outcome.** Accuracy and macro-F1 are met by MobileNetV2,
+CNN14, CLAP and the ensembles. The 50 ms limit on CPU is met by
+MobileNetV2 (25.0 ms) and by the smaller models, not by CNN14
+(74.5 ms) or CLAP (138.5 ms). The per-class recall of at least 75%
+is met by only one single model, CLAP + linear (worst class
+80.0%), and by the MobileNetV2 + CLAP ensemble. **No model meets
+all four KPIs on CPU.** CLAP + linear meets all four by median on
+the GPU (43.9 ms), but its p95 is about 55 ms.
+
+**Recommended models.** For deployment under the latency limit:
+MobileNetV2 (92.0% accuracy, 25.0 ms on CPU), with the known
+weakness that helicopter (62.5%) and one more class are below 75%.
+For best quality when 140 ms on CPU is acceptable: CLAP + linear
+probe.
+
+**Generative component.** Our own cVAE failed. AudioLDM with a
+CLAP filter produced usable helicopter clips and some engine and
+wind clips, but nothing usable for washing machine or airplane.
+Adding the clips to training had no clear effect, and mixup did
+not help either. The generator is part of the demo and is reported
+as a negative result, and it plays no part in the KPI numbers.
+
+**What we did not do.**
+
+- An ablation of augmentation versus none, and of a frozen versus
+  a fine-tuned backbone. We ran neither, so we make no claim about
+  them. The only ablations we ran are synthetic data (Section 5.3)
+  and mixup (Section 6).
+- AST (optional model) and FAD for the generator.
+- Distillation from CLAP + linear into MobileNetV2, the most
+  promising next step for the per-class KPI.
+- More seeds for the synthetic-data and mixup experiments.
+- A check of pretraining overlap with ESC-50 (Section 8).
+
+## 10. Reproduce
+
+Setup: Python 3.12, a virtual environment, `pip install -r
+requirements.txt`, and PyTorch with CUDA from the PyTorch wheel
+index. Clone ESC-50 into `data/ESC-50`. Download the PANNs
+checkpoints into `checkpoints/` (links in README.md). Run all
+commands from the repository root.
+
+```
+python -m src.data.cache_audio
+python -m src.models.mfcc_svm
+python -m src.models.cnn_small
+python -m src.models.cnn_light
+python -m src.models.cnn14
+python -m src.models.mobilenetv2
+python -m src.models.clap_probe
+python -m src.ensemble
+python -m src.benchmark_latency
+python -m src.compare_models
+python -m src.gen.make_synth
+python -m src.models.mobilenetv2 --synth kept --name mnv2_synth_kept
+python -m src.models.mobilenetv2 --synth all --name mnv2_synth_all
+python -m src.synth_ablation
+python -m src.models.mobilenetv2 --mixup 0.4 --name mnv2_mixup04
+python -m src.train_final
+python -m src.demo_app
+```
+
+Notes. Run the model scripts before `src.ensemble` and
+`src.compare_models`, which read their saved results. The
+synthetic-data ablation needs `src.gen.make_synth` first. Use
+`--seed 1` and `--seed 2` for the extra seeds. Training time per
+fold on our GPU is about 245 s for MobileNetV2 and 577 s for
+CNN14. The `--quick` flag runs one fold for two epochs as a smoke
+test and saves nothing. Do not run `src.make_table`: it would
+overwrite the hand-written table in the README.
+
