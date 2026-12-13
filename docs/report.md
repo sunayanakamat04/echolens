@@ -345,6 +345,8 @@ exists the pretrained models' scores, and especially the CLAP
 zero-shot score, could be optimistic. The 5-fold protocol itself
 has no leakage between our own training and test folds.
 
+Source: [CLAP model card](https://huggingface.co/laion/clap-htsat-unfused).
+
 **About the generator.** The CLAP filter may accept any regular
 thumping as helicopter (untested). We did not check whether
 AudioLDM and CLAP share components, which would make the filter

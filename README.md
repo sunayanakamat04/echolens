@@ -130,8 +130,12 @@ python -m src.demo_app
   and the CLAP filter may be partly circular if the generator's text encoder
   is from the same family (not verified).
 - In one demo test, the prompt 'a washing machine running, drum spinning' gave a clip that sounded like knocking on a door. CLAP scored it as helicopter (99%) and our MobileNetV2 as door wood knock (34%). This is one clip and one seed. It suggests CLAP may accept any regular thumping as 'helicopter', so some of the 43 kept helicopter clips may not be real helicopters. This is untested.
-- Pretraining overlap is not ruled out: PANNs was trained on AudioSet, and
-  CLAP's pretraining data has not yet been checked for ESC-50 overlap.
+- Pretraining overlap with ESC-50 has not been ruled out. PANNs was
+  pretrained on AudioSet. We reviewed CLAP's model card, which mentions
+  LAION-Audio-630K, but that alone does not establish that ESC-50 was
+  excluded from this checkpoint's pretraining. The paper's data section
+  and possible clip overlap still need checking.
+  Source: [CLAP model card](https://huggingface.co/laion/clap-htsat-unfused).
 - Latency uses random-initialised weights and the same 50 files cycled
   (warm file cache). CNN14 and CLAP CPU runs use fewer timed repeats.
 - The first SmallCNN run gave 18.6% because of a bug (spectrogram features
