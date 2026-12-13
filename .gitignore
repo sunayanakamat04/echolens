@@ -26,5 +26,5 @@ __pycache__/
 venv/
 
 # OS
-.DS_Storetools/
+.DS_Store
 tools/
