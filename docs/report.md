@@ -333,13 +333,17 @@ untested.
   CLAP hurt every ensemble it was in.
 - The demo model has no held-out test set.
 
-**About pretrained models (not checked).** MobileNetV2 and CNN14
-are pretrained on AudioSet. We did not check how much AudioSet
-overlaps with ESC-50 clips. We also did not check what data CLAP
-was pretrained on, or whether ESC-50 clips are in it. If there is
-overlap, the pretrained models' scores could be optimistic. The
-5-fold protocol itself has no leakage between our own training and
-test folds.
+**About pretrained models (partly checked).** MobileNetV2 and
+CNN14 are pretrained on AudioSet. We did not check how much
+AudioSet overlaps with ESC-50 clips. For CLAP, the Hugging Face
+model card names LAION-Audio-630K (633,526 audio-text pairs) as
+the dataset of the paper and uses ESC-50 in its zero-shot example,
+but it does not list the data sources or say whether ESC-50 clips
+were excluded from training. We did not read the paper's data
+section. So overlap with ESC-50 cannot be ruled out, and if it
+exists the pretrained models' scores, and especially the CLAP
+zero-shot score, could be optimistic. The 5-fold protocol itself
+has no leakage between our own training and test folds.
 
 **About the generator.** The CLAP filter may accept any regular
 thumping as helicopter (untested). We did not check whether
