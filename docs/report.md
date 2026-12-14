@@ -253,7 +253,7 @@ classes. The generator therefore plays no part in meeting the
 KPIs. Limits of this study: 3 seeds, one prompt set, no prompt
 tuning, no FAD.
 
-## 6. Trying to fix the per-class KPI: mixup
+## 6. Per-class KPI attempt (mixup) and two more ablations
 
 The deployable model (MobileNetV2) fails the per-class KPI on a
 few classes. After the generator did not help, we tried one cheap
@@ -290,6 +290,61 @@ distillation from CLAP + linear into MobileNetV2 is a possible
 next step, but we did not try it. It needs a separate teacher per
 fold, because a teacher that saw the test fold would leak labels,
 and we expect a gain of only a few clips on helicopter.
+
+### Two more ablations: augmentation and frozen backbone
+
+The brief also asks for an augmentation ablation and a frozen-
+versus-fine-tuned ablation. We ran both on MobileNetV2 with the same
+official 5 folds and the same recipe as the main run (30 epochs,
+batch size 32, learning rate 5e-4 for the backbone and 5e-3 for the
+head, seed 0), changing one thing at a time. Evaluation is after the
+last epoch only.
+
+`--no_aug` switches off both the waveform augmentation (circular
+time shift and random gain of +/- 6 dB) and SpecAugment. `--freeze`
+trains only the final 50-class layer (`fc_audioset`). Everything
+else is frozen, including `fc1` and the input batch norm. Batch-norm
+layers stay in eval mode, while dropout and SpecAugment stay on.
+
+| Run (MobileNetV2, 1 seed) | Acc % | Macro-F1 % | Worst class (recall %) | Classes <75% |
+|---|---|---|---|---|
+| Fine-tuned, with augmentation (main) | 92.05 +/- 1.4 | 92.0 | 62.5 (helicopter) | 2 |
+| Fine-tuned, no augmentation | 91.95 +/- 1.8 | 91.9 | 62.5 (helicopter) | 2 |
+| Frozen backbone, head only | 87.5 +/- 1.8 | 87.35 | 47.5 (helicopter) | 4 |
+
+Per-fold accuracy without augmentation: 91.75, 93.00, 90.00, 94.75,
+90.25. Per-fold accuracy with a frozen backbone: 90.25, 87.75,
+86.50, 88.25, 84.75.
+
+**Augmentation: no measurable effect.** Accuracy differs by 0.10
+points (92.05% with augmentation, 91.95% without), which is 2 clips
+out of 2000. That is smaller than the variation between seeds for
+the same recipe in Section 5.3 (92.05 to 92.50). The weak classes
+are the same. A possible reason is that other regularisation is
+still on (pretrained weights, dropout 0.5, label smoothing 0.1,
+weight decay), but we did not test that. With one seed we cannot say
+that augmentation never helps, only that switching it off did not
+hurt here.
+
+**Frozen backbone: clearly worse.** Accuracy drops by 4.5 points
+(about 90 clips) to 87.5%, and macro-F1 drops to 87.35%. The per-
+class result also gets worse: helicopter 47.5%, washing machine
+57.5%, water drops 67.5%, laughing 70.0%, so 4 classes are below
+75%. The drop is larger than the fold-to-fold spread (about 1.8
+points), but it is still one seed. The frozen model passes the
+accuracy KPI by only 0.5 points. Its training loss stayed near 1.5,
+while the no-augmentation fine-tuned run reached about 0.83, which
+suggests that the head alone underfits. We did not verify this
+further. The advantage of freezing is cost: about 186 s per fold
+instead of about 245 s, and peak GPU memory of 270 MB instead of
+about 1144 MB.
+
+**Limitations.** One seed per run. The frozen run reuses the
+learning rates of the main recipe and was not tuned, so a tuned
+frozen run might do somewhat better. "Frozen" means everything
+except the last layer. We did not use these two runs to choose any
+setting. Neither changes the KPI verdict: MobileNetV2 still fails
+the per-class KPI in both runs.
 
 ## 7. Live demo
 
@@ -399,16 +454,18 @@ Adding the clips to training had no clear effect, and mixup did
 not help either. The generator is part of the demo and is reported
 as a negative result, and it plays no part in the KPI numbers.
 
+Two more ablations (Section 6) show that switching off augmentation
+made no measurable difference (91.95% versus 92.05%), while freezing
+the backbone cost about 4.5 points (87.5%) and made helicopter and
+washing machine much worse. All of these are single-seed results.
+
 **What we did not do.**
 
-- An ablation of augmentation versus none, and of a frozen versus
-  a fine-tuned backbone. We ran neither, so we make no claim about
-  them. The only ablations we ran are synthetic data (Section 5.3)
-  and mixup (Section 6).
 - AST (optional model) and FAD for the generator.
 - Distillation from CLAP + linear into MobileNetV2, the most
   promising next step for the per-class KPI.
-- More seeds for the synthetic-data and mixup experiments.
+- More seeds for the synthetic-data, mixup and ablation
+  experiments, and a tuned learning rate for the frozen run.
 - A check of pretraining overlap with ESC-50 (Section 8).
 
 ## 10. Reproduce
@@ -435,6 +492,8 @@ python -m src.models.mobilenetv2 --synth kept --name mnv2_synth_kept
 python -m src.models.mobilenetv2 --synth all --name mnv2_synth_all
 python -m src.synth_ablation
 python -m src.models.mobilenetv2 --mixup 0.4 --name mnv2_mixup04
+python -m src.models.mobilenetv2 --no_aug --name mnv2_noaug
+python -m src.models.mobilenetv2 --freeze --name mnv2_frozen
 python -m src.train_final
 python -m src.demo_app
 ```

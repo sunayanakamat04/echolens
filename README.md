@@ -166,6 +166,8 @@ python -m src.models.cnn_small
 python -m src.models.cnn_light
 python -m src.models.cnn14
 python -m src.models.mobilenetv2
+python -m src.models.mobilenetv2 --no_aug --name mnv2_noaug
+python -m src.models.mobilenetv2 --freeze --name mnv2_frozen
 python -m src.models.clap_probe
 python -m src.benchmark_latency
 python -m src.ensemble
@@ -187,4 +189,5 @@ EDA notebook: `notebooks/01_eda.ipynb`.
 - [x] Gradio demo (Recognize and Generate tabs)
 - [x] Technical report: [docs/report.md](docs/report.md) (draft, still needs a final read-through)
 - [x] Final attempt to fix per-class recall KPI: mixup 0.4 tried, no help (90.85% accuracy, worst class 67.5%). Distillation not tried. MobileNetV2 still fails the per-class KPI
-- [ ] Not done: augmentation-vs-none and frozen-vs-fine-tuned ablations, AST, FAD
+- [x] Ablations on MobileNetV2 (1 seed): no augmentation = no measurable change (91.95% vs 92.05%); frozen backbone = clearly worse (87.5%, helicopter 47.5%)
+- [ ] Not done: AST, FAD, distillation, more seeds
