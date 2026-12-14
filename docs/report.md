@@ -350,7 +350,7 @@ the per-class KPI in both runs.
 
 The demo is a Gradio app (`python -m src.demo_app`) with two tabs.
 
-- **Recognize:** upload an audio file (MP3 tested). The
+- **Recognize:** upload an audio file (WAV and MP3 tested). The
   clip is read, resampled to 32 kHz and padded or trimmed to 5 s.
   The model shows its top 5 classes with probabilities, and a line
   with the processing time of that clip.
@@ -365,6 +365,34 @@ clip, it has no held-out test set. Its honest performance estimate
 is the 5-fold result in Section 4, not anything measured in the
 demo. The time shown in the Recognize tab includes file reading
 and runs on the GPU, so it is not the CPU benchmark of Section 4.
+
+**Demo timing.** We timed the demo's own file-loading function plus
+the saved model outside the browser, with `python -m src.time_demo`:
+10 warm-up runs, then 100 timed runs over 20 ESC-50 WAV clips (5 s
+each), on the RTX 4050 with fp16.
+
+| Part of the demo path | Median ms | p95 ms | Max ms |
+|---|---|---|---|
+| File read + resample | 3.1 to 3.4 | n/a | n/a |
+| Total (read + resample + model) | 9.6 to 11.1 | 15.2 to 19.4 | 16.5 to 25.5 |
+
+All 100 runs in both runs were well under 50 ms. The time varies a
+little from run to run on the same machine: two runs gave a total
+median of 9.6 and 11.1 ms, and the slowest single run was 16.5 and
+25.5 ms. The total is close to the 7.7 ms GPU model time in Section
+4 plus the file loading. This excludes the browser, and the clips
+are probably in the Windows file cache after the warm-up. Single
+readings shown in the browser were different: 35 ms and 55 ms for
+two 5 s clips, and about 800 ms for MP3 files of 26 s and 36 s. We
+did not find out why the browser readings differ, so we treat them
+as single observations and not as a benchmark. Long files probably
+take longer to decode and resample, but we did not test that.
+
+As a pipeline check, the same loading code and the demo model
+predicted the correct class for 6 of 6 ESC-50 clips (3 dog, 3
+footsteps). The demo model was trained on these clips, so this shows
+that the loading and model code work, not that the model is
+accurate.
 
 **What we saw.** A generated helicopter clip: CLAP said helicopter
 (100%), MobileNetV2 said helicopter (52%). A generated washing-
@@ -499,6 +527,7 @@ python -m src.models.mobilenetv2 --mixup 0.4 --name mnv2_mixup04
 python -m src.models.mobilenetv2 --no_aug --name mnv2_noaug
 python -m src.models.mobilenetv2 --freeze --name mnv2_frozen
 python -m src.train_final
+python -m src.time_demo
 python -m src.demo_app
 ```
 

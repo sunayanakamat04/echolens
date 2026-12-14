@@ -117,6 +117,7 @@ python -m src.demo_app
 ```
 
 - **Recognize tab:** upload a WAV or MP3. MobileNetV2 (trained on all 2000 clips) shows the top 5 classes and the time taken.
+- Demo timing (`python -m src.time_demo`, RTX 4050, 5 s WAV, 100 runs, includes file read + resample, excludes the browser): median 9.6 to 11.1 ms in two runs, p95 15.2 to 19.4 ms, max 16.5 to 25.5 ms. Single readings in the browser varied (35 to 55 ms for 5 s clips, about 800 ms for 26 to 36 s MP3 files).
 - **Generate tab:** type a sound description. AudioLDM makes 5 s of audio, then CLAP (zero-shot) and our MobileNetV2 each score it, side by side.
 - The demo model has no held-out test set. The honest estimate is the 5-fold CV result (92.0% accuracy, worst class 62.5%).
 - Microphone recording in the browser is untested. Record with another app and upload the file.
