@@ -350,7 +350,7 @@ the per-class KPI in both runs.
 
 The demo is a Gradio app (`python -m src.demo_app`) with two tabs.
 
-- **Recognize:** upload an audio file (WAV or MP3 tested). The
+- **Recognize:** upload an audio file (MP3 tested). The
   clip is read, resampled to 32 kHz and padded or trimmed to 5 s.
   The model shows its top 5 classes with probabilities, and a line
   with the processing time of that clip.
@@ -486,7 +486,11 @@ python -m src.models.mobilenetv2
 python -m src.models.clap_probe
 python -m src.ensemble
 python -m src.benchmark_latency
+python -m src.benchmark_clap
 python -m src.compare_models
+python -m src.analyze_errors
+python -m src.weak_report
+python -m src.gen.cvae
 python -m src.gen.make_synth
 python -m src.models.mobilenetv2 --synth kept --name mnv2_synth_kept
 python -m src.models.mobilenetv2 --synth all --name mnv2_synth_all
@@ -508,4 +512,6 @@ test and saves nothing. `src.make_table` only writes
 results/results_table.md; it edits the README only if the README
 contains the RESULTS:START and RESULTS:END markers, which it does
 not.
+The order above was written from the scripts' arguments. We did not
+re-run the whole chain from scratch on a clean machine.
 
