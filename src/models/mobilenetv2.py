@@ -75,7 +75,7 @@ class MobileNetV2(nn.Module):
             x = self.spectrogram_extractor(wav.float())
             x = self.logmel_extractor(x)                              # (B, 1, T, 64)
         x = self.bn0(x.transpose(1, 3)).transpose(1, 3)
-        if self.training:
+        if self.training and getattr(self, "spec_aug_on", True):
             x = self.spec_augmenter(x)
         x = self.features(x)
         x = x.mean(3)                                                 # average over mel axis
@@ -125,12 +125,19 @@ def load_synth(mode, classes):
     use = np.array([(m["keep"] or mode == "all") for m in meta])
     ys = np.array([classes.index(m["class"]) for m in meta], dtype=np.int64)
     return S[use].astype(np.float32), ys[use]
-def run_fold(k, X, y, fold, epochs, bs, lr, mixup):
+def run_fold(k, X, y, fold, epochs, bs, lr, mixup,
+             no_aug=False, freeze=False):
     tr = np.where(fold != k)[0]          # includes synthetic clips (fold == 0), never the test fold
     te = np.where(fold == k)[0]          # real clips only
     model = build().to(dev)
+    if no_aug:
+        model.spec_aug_on = False
     head = list(model.fc_audioset.parameters())
     head_ids = {id(p) for p in head}
+    if freeze:
+        for p in model.parameters():
+            if id(p) not in head_ids:
+                p.requires_grad_(False)
     backbone = [p for p in model.parameters() if p.requires_grad and id(p) not in head_ids]
     opt = torch.optim.AdamW([{"params": backbone, "lr": lr}, {"params": head, "lr": lr * 10}],
                             weight_decay=1e-2)
@@ -144,13 +151,19 @@ def run_fold(k, X, y, fold, epochs, bs, lr, mixup):
     t0 = time.time()
     for ep in range(epochs):
         model.train()
+        if freeze:
+            model.eval()
+            model.training = True
+            model.spec_augmenter.train()
         perm = np.random.permutation(tr)
         total, te0 = 0.0, time.time()
         for i in range(0, len(perm), bs):
             idx = perm[i:i + bs]
             if len(idx) < 2:
                 continue
-            w = augment(torch.from_numpy(X[idx]).to(dev))
+            w = torch.from_numpy(X[idx]).to(dev)
+            if not no_aug:
+                w = augment(w)
             yb = yg[torch.from_numpy(idx).to(dev)]
             with torch.autocast(device_type=dev, dtype=torch.float16, enabled=USE_AMP):
                 if mixup > 0:
@@ -192,6 +205,10 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--lr", type=float, default=5e-4, help="backbone lr (head uses 10x)")
     ap.add_argument("--mixup", type=float, default=0.0, help="mixup alpha, 0 = off")
+    ap.add_argument("--no_aug", action="store_true",
+                    help="disable waveform augment + SpecAugment")
+    ap.add_argument("--freeze", action="store_true",
+                    help="train only the 50-class head")
     ap.add_argument("--synth", choices=["none", "kept", "all"], default="none",
                     help="add synthetic clips to the TRAINING folds only")
     ap.add_argument("--seed", type=int, default=0)
@@ -202,6 +219,7 @@ def main():
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     print("device:", dev, torch.cuda.get_device_name(0) if dev == "cuda" else "")
+    print("no_aug:", args.no_aug, "| freeze:", args.freeze)
     if args.check:
         m = build().to(dev).eval()
         with torch.no_grad():
@@ -232,7 +250,8 @@ def main():
     fold_preds, times, peaks = {}, [], []
     probs_all = np.zeros((n_real, len(classes)), np.float32)
     for k in folds:
-        t, p, secs, peak = run_fold(k, X, y, fold, epochs, args.bs, args.lr, args.mixup)
+        t, p, secs, peak = run_fold(k, X, y, fold, epochs, args.bs, args.lr,
+                                    args.mixup, args.no_aug, args.freeze)
         fold_preds[k] = (t, p.argmax(1))
         probs_all[fold_real == k] = p
         times.append(round(secs, 1))
@@ -252,11 +271,17 @@ def main():
         npred = int((pred == ci).sum())
         prec = np.mean(y_real[pred == ci] == ci) if npred else float("nan")
         print(f"  {c:16s} recall {100 * rec:5.1f}%   precision {100 * prec:5.1f}%   (predicted {npred} times)")
+    desc = ("PANNs MobileNetV2 (AudioSet-pretrained), frozen "
+            "backbone + trained head, log-mel 64 @32 kHz")
+    if not args.freeze:
+        desc = ("PANNs MobileNetV2 (AudioSet-pretrained) fine-tuned, "
+                "log-mel 64 @32 kHz")
     n_params = count_params(build(pretrained=False))
     save_results(args.name, m, extra={
-        "model": "PANNs MobileNetV2 (AudioSet-pretrained) fine-tuned, log-mel 64 @32 kHz",
+        "model": desc,
         "epochs": epochs, "batch_size": args.bs, "lr_backbone": args.lr, "mixup": args.mixup,
-        "seed": args.seed, "synth_mode": args.synth, "n_synth_train_clips": n_synth,
+        "seed": args.seed, "no_aug": args.no_aug, "freeze": args.freeze,
+        "synth_mode": args.synth, "n_synth_train_clips": n_synth,
         "params_m": round(n_params / 1e6, 3), "train_time_s_per_fold": times,
         "peak_gpu_mem_mb_per_fold": peaks})
     plot_confusion(m["confusion_matrix"], classes, f"figures/cm_{args.name}.png")
