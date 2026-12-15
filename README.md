@@ -23,6 +23,7 @@ All results use the official 5-fold cross-validation. Folds are never re-split, 
 - [Limitations](#limitations)
 - [Setup and Reproduce](#setup-and-reproduce)
 - [Status](#status)
+- [Contributors](#contributors)
 
 ## Quick Links
 
@@ -399,3 +400,8 @@ Note: the full chain was not re-run from scratch on a clean machine. EDA noteboo
 - [x] Final attempt to fix per-class recall KPI: mixup 0.4 tried, no help (90.85% accuracy, worst class 67.5%). Distillation not tried. MobileNetV2 still fails the per-class KPI
 - [x] Ablations on MobileNetV2 (1 seed): no augmentation = no measurable change (91.95% vs 92.05%); frozen backbone = clearly worse (87.5%, helicopter 47.5%)
 - [ ] Not done: AST, FAD, distillation, more seeds
+
+## Contributors
+
+- [sunayanakamat04](https://github.com/sunayanakamat04) (Sunayana Kamat)
+- [vaibhavbutul-work](https://github.com/vaibhavbutul-work)
